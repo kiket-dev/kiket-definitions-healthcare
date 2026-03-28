@@ -1,0 +1,42 @@
+model_version: "1.0"
+board:
+  id: clinical_board
+  name: Clinical Operations Board
+
+columns:
+  - id: planning
+    name: Planning
+    states: [planning]
+    color: secondary
+  - id: screening
+    name: Screening
+    states: [screening]
+    color: info
+    wip_limit: 10
+  - id: enrollment
+    name: Enrollment
+    states: [enrollment]
+    color: primary
+    wip_limit: 8
+  - id: active
+    name: Active Treatment
+    states: [active_treatment, document_collection]
+    color: success
+  - id: review
+    name: Under Review
+    states: [investigation, pending_review]
+    color: warning
+    wip_limit: 5
+  - id: closed
+    name: Closed
+    states: [closed]
+    color: dark
+
+card_template:
+  show_avatar: true
+  show_priority: true
+  show_labels: true
+  show_due_date: true
+
+swimlanes:
+  enabled: false

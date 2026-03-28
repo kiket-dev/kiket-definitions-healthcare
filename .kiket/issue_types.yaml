@@ -1,0 +1,17 @@
+model_version: "1.0"
+issue_types:
+  - key: Task
+    label: Clinical Task
+    color_variant: primary
+    icon_name: clipboard-check
+    allow_children: true
+  - key: Bug
+    label: Protocol Deviation
+    color_variant: danger
+    icon_name: exclamation-triangle
+    allow_children: false
+  - key: Epic
+    label: Regulatory Submission
+    color_variant: info
+    icon_name: file-earmark-medical
+    allow_children: true

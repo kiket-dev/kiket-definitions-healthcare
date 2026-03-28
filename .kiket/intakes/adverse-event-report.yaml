@@ -1,0 +1,55 @@
+model_version: "1.0"
+intake_form:
+  key: adverse-event-report
+  name: Adverse Event Report
+  slug: adverse-event-report
+  description: Report a suspected adverse event observed during the clinical trial.
+
+settings:
+  submit_label: Submit Report
+  require_auth: true
+  notify_on_submission: true
+  captcha_enabled: false
+  rate_limit: 50
+  default_issue_type: Bug
+  default_status: investigation
+
+fields:
+  - id: patient_id
+    type: string
+    label: Patient ID
+    required: true
+    placeholder: "e.g. P-0042"
+    maps_to: title
+  - id: event_description
+    type: markdown
+    label: Event Description
+    required: true
+    placeholder: "Describe the adverse event, onset date, and severity..."
+    maps_to: description
+  - id: severity_grade
+    type: enum
+    label: Severity Grade
+    required: true
+    options:
+      - "Grade 1 - Mild"
+      - "Grade 2 - Moderate"
+      - "Grade 3 - Severe"
+      - "Grade 4 - Life-threatening"
+      - "Grade 5 - Death"
+  - id: causality
+    type: enum
+    label: Causality Assessment
+    required: false
+    options:
+      - Unrelated
+      - Unlikely
+      - Possible
+      - Probable
+      - Definite
+  - id: supporting_documents
+    type: file
+    label: Supporting Documents
+    required: false
+    multiple: true
+    max_size: 25MB

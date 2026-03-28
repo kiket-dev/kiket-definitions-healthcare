@@ -1,0 +1,138 @@
+model_version: "1.0"
+workflow:
+  id: clinical
+  name: Clinical Trial Workflow
+  version: 1.0.0
+  description: End-to-end clinical trial management from screening through study close-out.
+
+states:
+  planning:
+    type: initial
+    category: pending
+    metadata:
+      label: Planning
+      color: secondary
+      icon: clipboard
+      description: Protocol development and site selection
+  screening:
+    type: active
+    category: active
+    metadata:
+      label: Screening
+      color: info
+      icon: search
+      description: Patient screening and eligibility assessment
+  enrollment:
+    type: active
+    category: active
+    metadata:
+      label: Enrollment
+      color: primary
+      icon: person-plus
+      description: Informed consent and enrollment processing
+    required_documents:
+      - key: informed_consent
+        label: Informed Consent Form
+        category: compliance
+        required: true
+        accept: "application/pdf"
+      - key: eligibility_checklist
+        label: Eligibility Checklist
+        category: evidence
+        required: true
+  active_treatment:
+    type: active
+    category: active
+    metadata:
+      label: Active Treatment
+      color: success
+      icon: heart-pulse
+      description: Patient receiving study treatment
+    sla:
+      warning: "168h"
+      breach: "336h"
+      business_hours: false
+  investigation:
+    type: active
+    category: review
+    metadata:
+      label: Investigation
+      color: warning
+      icon: exclamation-triangle
+      description: Deviation or adverse event under investigation
+    approval:
+      required: 1
+      approvers:
+        - role: quality_assurance
+  pending_review:
+    type: approval
+    category: review
+    metadata:
+      label: Pending Review
+      color: info
+      icon: eye
+      description: Awaiting QA or regulatory review
+    approval:
+      required: 1
+      approvers:
+        - role: clinical_lead
+  document_collection:
+    type: active
+    category: active
+    metadata:
+      label: Document Collection
+      color: secondary
+      icon: folder
+      description: Collecting and uploading required documents
+    required_documents:
+      - key: monitoring_report
+        label: Monitoring Visit Report
+        category: evidence
+        required: true
+        accept: "application/pdf,.docx"
+  closed:
+    type: final
+    category: completed
+    metadata:
+      label: Closed
+      color: dark
+      icon: check-circle
+      description: Study activity completed
+
+transitions:
+  - from: planning
+    to: screening
+    name: Begin Screening
+  - from: screening
+    to: enrollment
+    name: Enroll Patient
+  - from: screening
+    to: closed
+    name: Screen Failure
+  - from: enrollment
+    to: active_treatment
+    name: Start Treatment
+  - from: active_treatment
+    to: investigation
+    name: Report Issue
+  - from: active_treatment
+    to: document_collection
+    name: Collect Documents
+  - from: active_treatment
+    to: closed
+    name: Complete Treatment
+  - from: investigation
+    to: pending_review
+    name: Submit for Review
+  - from: investigation
+    to: active_treatment
+    name: Resume Treatment
+  - from: pending_review
+    to: closed
+    name: Approve & Close
+  - from: document_collection
+    to: pending_review
+    name: Submit Documents
+  - from: document_collection
+    to: active_treatment
+    name: Return to Treatment
