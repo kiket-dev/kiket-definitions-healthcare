@@ -27,37 +27,37 @@ project:
     issues:
       - title: "Patient enrollment for Trial ABC-123"
         description: "Complete enrollment screening, obtain informed consent, and submit eligibility documentation for Site 04."
-        issue_type: Task
+        case_type: Task
         status: screening
         priority: high
         labels: [enrollment, trial-abc]
       - title: "Protocol deviation report — Site 04 dosing error"
         description: "Investigate dosing deviation at Site 04. Document root cause, corrective action, and preventive measures per SOP-DEV-003."
-        issue_type: Bug
+        case_type: Bug
         status: investigation
         priority: critical
         labels: [protocol-deviation, site-04]
       - title: "eTMF document upload — Q1 monitoring visit report"
         description: "Upload monitoring visit report, site assessment form, and source data verification checklist to the eTMF."
-        issue_type: Task
+        case_type: Task
         status: document_collection
         priority: medium
         labels: [etmf, monitoring]
       - title: "IRB approval renewal — Annual review"
         description: "Prepare IRB renewal package including updated protocol, consent forms, and safety reports for annual continuing review."
-        issue_type: Epic
+        case_type: Epic
         status: pending_review
         priority: high
         labels: [irb, regulatory]
       - title: "Adverse event follow-up — Patient 0042"
         description: "Follow up on reported Grade 2 adverse event per protocol section 8.3. Assess causality and update safety database."
-        issue_type: Bug
+        case_type: Bug
         status: investigation
         priority: critical
         labels: [adverse-event, safety]
       - title: "Site initiation visit — Site 07"
         description: "Conduct site initiation visit for newly activated site. Train staff on protocol, EDC system, and IP management procedures."
-        issue_type: Task
+        case_type: Task
         status: planning
         priority: medium
         labels: [siv, site-07]
